@@ -114,7 +114,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.tema'))return;const
 mq.addEventListener('change',e=>{if(!kayit())tema(e.matches?'dark':'light');});
 
 /* ---------- yönlendirme ---------- */
-const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>';
+const LOGO='<svg viewBox="5 5 54 54" aria-hidden="true"><use href="#logo"/></svg>';
 function route(){const h=location.hash,on=h==='#giris'||h==='#panel';$('site').hidden=on;$('app').hidden=!on;
  if(!on){document.title='Sezai Hoca, online BUEPT hazırlık';return;}
  if(!S.user){if(h!=='#giris'){location.replace('#giris');return;}login();}else{if(h==='#giris'){location.replace('#panel');return;}render();}window.scrollTo(0,0);}

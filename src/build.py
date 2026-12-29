@@ -7,8 +7,8 @@ for fam,n,w in(('Gabarito Variable','gabarito','400 900'),('Figtree Variable','f
   for s,u in U.items():
     b=base64.b64encode(open(f'{F}{n}/files/{n}-{s}-wght-normal.woff2','rb').read()).decode()
     ff+=f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b}) format('woff2');unicode-range:{u}}}\n"
-logo='<symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="19" fill="#C2266B"/><path d="M48 20.5C45.5 14 39.5 11 32 11 22.5 11 16.5 15.8 16.5 22.5 16.5 29 22 32 32 32 42 32 47.5 35 47.5 41.5 47.5 48.2 41.5 53 32 53 24.5 53 18.5 50 16 43.5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M26 13v16M32 13v16M38 13v16" stroke="#fff" stroke-width="2.6"/><path d="M12 32h40" stroke="#C2266B" stroke-width="10.4"/><path d="M7 32h50" stroke="#FFC531" stroke-width="6" stroke-linecap="round"/></symbol>'
-fav="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='19' fill='#C2266B'/><path d='M48 20.5C45.5 14 39.5 11 32 11 22.5 11 16.5 15.8 16.5 22.5 16.5 29 22 32 32 32 42 32 47.5 35 47.5 41.5 47.5 48.2 41.5 53 32 53 24.5 53 18.5 50 16 43.5' fill='none' stroke='#fff' stroke-width='10' stroke-linecap='round'/><path d='M12 32h40' stroke='#C2266B' stroke-width='12'/><path d='M7 32h50' stroke='#FFC531' stroke-width='7' stroke-linecap='round'/></svg>"
+logo='<symbol id="logo" viewBox="5 5 54 54"><path d="M18 27h28v10H18z" fill="#FFC531"/><path d="M56 6V16.5H33A14 10.5 0 0 0 19 27V37H8V26A20 20 0 0 1 28 6zM8 58V47.5H31A14 10.5 0 0 0 45 37V27H56V38A20 20 0 0 1 36 58z" fill="currentColor"/></symbol>'
+fav="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#0B3A42'/><g transform='translate(8 8) scale(.75)'><path d='M18 27h28v10H18z' fill='#FFC531'/><path d='M56 6V16.5H33A14 10.5 0 0 0 19 27V37H8V26A20 20 0 0 1 28 6zM8 58V47.5H31A14 10.5 0 0 0 45 37V27H56V38A20 20 0 0 1 36 58z' fill='#fff'/></g></svg>"
 sy=open('symbols.txt').read()
 h=f'''<!DOCTYPE html>
 <html lang="tr">
