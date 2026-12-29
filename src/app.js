@@ -49,40 +49,43 @@ $('toastAct').onclick=()=>{const f=undoFn;undoFn=null;$('toast').hidden=true;if(
 /* ---------- köprü ---------- */
 const SPAN=40; /* köprünün başı sınıra 40 puan uzakta, karşı yaka geçme sınırı */
 function tree(x,y,s){const c=[[0,-34,17,'#C2266B'],[-15,-26,13,'#D9488A'],[15,-27,14,'#D9488A'],[-5,-46,12,'#EE86B4'],[9,-42,9,'#F6B0CD']];
- return'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-3 0 -1-26h3L4 0z" fill="#5B2A3E"/>'+c.map(a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+a[2]+'" fill="'+a[3]+'"/>').join('')+'</g>';}
+ return'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-3 0 -1-26h3L4 0z" fill="var(--s-govde)"/>'+c.map(a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+a[2]+'" fill="'+a[3]+'"/>').join('')+'</g>';}
 function draw(el,o){
  const W=el.clientWidth,H=el.clientHeight;if(!W)return;
  const sm=W<620,x0=W*(sm?.17:.18),x1=W*(sm?.8:.82),dy=H*(o.ticks?.66:.62),wy=dy+(H-dy)*.42,sp=x1-x0,k=Math.min(1.25,Math.max(.62,H/330));
  const t1=x0+sp*.2,t2=x0+sp*.8,th=dy*(o.ticks?.62:.72),ty=dy-th,cable=x=>{const u=(x-t1)/(t2-t1);return ty+4+(dy-14-ty)*4*u*(1-u);};
- let s='<circle cx="'+W*.66+'" cy="'+(ty+H*.12)+'" r="'+34*k+'" fill="#FFC531"/>';
- s+='<path d="M0 '+(wy-70*k)+'C'+W*.2+' '+(wy-110*k)+' '+W*.3+' '+(wy-20*k)+' '+W*.5+' '+(wy-26*k)+'S'+W*.78+' '+(wy-105*k)+' '+W+' '+(wy-78*k)+'V'+wy+'H0z" fill="#A6DAD3"/>';
- s+='<rect y="'+wy+'" width="'+W+'" height="'+(H-wy)+'" fill="#0B7D84"/>';
- for(let i=0;i<W/90;i++){const x=(i*137)%W,y=wy+12+((i*53)%Math.max(8,H-wy-18));s+='<path d="M'+x+' '+y+'q7-5 14 0t14 0" stroke="#5FB9BA" stroke-width="2.5" fill="none" stroke-linecap="round"/>';}
+ const gx=W*.66,gy=ty+H*.12;let s='<circle cx="'+gx+'" cy="'+gy+'" r="'+34*k+'" fill="var(--s-gok)"/><g class="nt"><circle cx="'+(gx+15*k)+'" cy="'+(gy-9*k)+'" r="'+29*k+'" fill="var(--su)"/>';
+ for(let i=0;i<W/42;i++){const f=v=>v-Math.floor(v),x=f(i*.618034+.13)*W,y=8+f(Math.sin(i*12.9898)*43758.5453)*Math.max(20,wy-120*k);if(Math.hypot(x-gx,y-gy)>52*k)s+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%3?1.2:2)+'" fill="#CFE0EE"/>';}
+ s+='</g>';
+ s+='<path d="M0 '+(wy-70*k)+'C'+W*.2+' '+(wy-110*k)+' '+W*.3+' '+(wy-20*k)+' '+W*.5+' '+(wy-26*k)+'S'+W*.78+' '+(wy-105*k)+' '+W+' '+(wy-78*k)+'V'+wy+'H0z" fill="var(--s-tepe)"/>';
+ s+='<rect y="'+wy+'" width="'+W+'" height="'+(H-wy)+'" fill="var(--s-deniz)"/>';
+ for(let i=0;i<W/90;i++){const x=(i*137)%W,y=wy+12+((i*53)%Math.max(8,H-wy-18));s+='<path d="M'+x+' '+y+'q7-5 14 0t14 0" stroke="var(--s-dalga)" stroke-width="2.5" fill="none" stroke-linecap="round"/>';}
  const hang=[];for(let x=t1+18*k;x<t2-8;x+=(sm?17:24))hang.push('M'+x+' '+cable(x)+'V'+dy);
  for(let x=t1-18*k;x>x0+10;x-=(sm?17:24))hang.push('M'+x+' '+(ty+4+(dy-ty-4)*(t1-x)/(t1-x0))+'V'+dy);
  for(let x=t2+18*k;x<x1-10;x+=(sm?17:24))hang.push('M'+x+' '+(ty+4+(dy-ty-4)*(x-t2)/(x1-t2))+'V'+dy);
- s+='<path d="'+hang.join('')+'" stroke="#48848C" stroke-width="1.6"/>';
+ s+='<path d="'+hang.join('')+'" stroke="var(--s-aski)" stroke-width="1.6"/>';
  let cb='M'+x0+' '+dy+'L'+t1+' '+(ty+4);for(let i=1;i<=30;i++){const x=t1+(t2-t1)*i/30;cb+='L'+x.toFixed(1)+' '+cable(x).toFixed(1);}
- s+='<path d="'+cb+'L'+x1+' '+dy+'" fill="none" stroke="#0B3A42" stroke-width="'+(sm?3.5:4.5)+'" stroke-linejoin="round"/>';
- [t1,t2].forEach(x=>{const w=sm?9:13;s+='<path d="M'+(x-w)+' '+(wy+16*k)+'V'+ty+'h'+w*.62+'V'+(wy+16*k)+'zM'+(x+w)+' '+(wy+16*k)+'V'+ty+'h'+-w*.62+'V'+(wy+16*k)+'z" fill="#0B3A42"/><path d="M'+(x-w)+' '+(ty+th*.3)+'h'+2*w+'M'+(x-w)+' '+(ty+5)+'h'+2*w+'" stroke="#0B3A42" stroke-width="5"/>';});
- s+='<rect x="'+(x0-6)+'" y="'+(dy-2)+'" width="'+(sp+12)+'" height="'+(sm?8:10)+'" fill="#0B3A42"/>';
- const shore=(a,b,d)=>'<path d="M'+a+' '+(dy-2)+'H'+b+'q'+d*4+' '+(H-dy)*.3+' '+d*sp*.05+' '+(H-dy+4)+'H'+a+'z" fill="#15515B"/>';
+ s+='<path d="'+cb+'L'+x1+' '+dy+'" fill="none" stroke="var(--s-kopru)" stroke-width="'+(sm?3.5:4.5)+'" stroke-linejoin="round"/>';
+ [t1,t2].forEach(x=>{const w=sm?9:13;s+='<path d="M'+(x-w)+' '+(wy+16*k)+'V'+ty+'h'+w*.62+'V'+(wy+16*k)+'zM'+(x+w)+' '+(wy+16*k)+'V'+ty+'h'+-w*.62+'V'+(wy+16*k)+'z" fill="var(--s-kopru)"/><path d="M'+(x-w)+' '+(ty+th*.3)+'h'+2*w+'M'+(x-w)+' '+(ty+5)+'h'+2*w+'" stroke="var(--s-kopru)" stroke-width="5"/>';});
+ s+='<rect x="'+(x0-6)+'" y="'+(dy-2)+'" width="'+(sp+12)+'" height="'+(sm?8:10)+'" fill="var(--s-kopru)"/>';
+ s+='<g class="nt" fill="#FFC531">';for(let i=0;i<=30;i+=sm?5:3){const x=t1+(t2-t1)*i/30;s+='<circle cx="'+x+'" cy="'+cable(x)+'" r="'+(sm?2.2:3)+'"/>';}s+='</g>';
+ const shore=(a,b,d)=>'<path d="M'+a+' '+(dy-2)+'H'+b+'q'+d*4+' '+(H-dy)*.3+' '+d*sp*.05+' '+(H-dy+4)+'H'+a+'z" fill="var(--s-yaka)"/>';
  s+=shore(0,x0,1)+shore(W,x1,-1);
  /* hazırlık binası ve bölüm binası */
  const bL=x0*.42,bR=x1+(W-x1)*.56,q=k*(sm?.62:1);
- s+='<g transform="translate('+bL+' '+(dy-2)+') scale('+q+')"><path d="M-30 0V-42H30V0z" fill="#fff"/><path d="M-36-42 0-64 36-42z" fill="#0B7D84"/><path d="M-18-30h9v12h-9zM9-30h9v12H9zM-6 0v-16H6V0z" fill="#0B3A42"/></g>';
- s+='<g transform="translate('+bR+' '+(dy-2)+') scale('+q+')"><path d="M-44 0V-50H44V0z" fill="#fff"/><path d="M-50-50 0-84 50-50z" fill="#3F55D9"/><circle cy="-63" r="7" fill="#FFC531"/><path d="M-34-38h8v26h-8zM-19-38h8v26h-8zM11-38h8v26h-8zM26-38h8v26h-8zM-6 0v-24H6V0z" fill="#0B3A42"/></g>';
+ s+='<g transform="translate('+bL+' '+(dy-2)+') scale('+q+')"><path d="M-30 0V-42H30V0z" fill="var(--s-duvar)"/><path d="M-36-42 0-64 36-42z" fill="#0B7D84"/><path d="M-18-30h9v12h-9zM9-30h9v12H9zM-6 0v-16H6V0z" fill="var(--s-cam)"/></g>';
+ s+='<g transform="translate('+bR+' '+(dy-2)+') scale('+q+')"><path d="M-44 0V-50H44V0z" fill="var(--s-duvar)"/><path d="M-50-50 0-84 50-50z" fill="#3F55D9"/><circle cy="-63" r="7" fill="#FFC531"/><path d="M-34-38h8v26h-8zM-19-38h8v26h-8zM11-38h8v26h-8zM26-38h8v26h-8zM-6 0v-24H6V0z" fill="var(--s-cam)"/></g>';
  if(!sm)s+=tree(bL+58*k,dy-1,k)+tree(bL-58*k,dy-1,k*.8)+tree(bR-74*k,dy-1,k*1.05)+tree(bR+74*k,dy-1,k*.9);else s+=tree(x0*.88,dy-1,k*.75)+tree(x1+(W-x1)*.12,dy-1,k*.75);
  if(o.ferry&&!sm)s+='<g transform="translate('+W*.44+' '+(wy+(H-wy)*.5)+') scale('+k*1.1+')"><path d="M-52 0H52l-9 16h-84z" fill="#fff"/><path d="M-34 0v-13H32V0z" fill="#FFC531"/><path d="M-22-13v-10H18v10z" fill="#fff"/><path d="M-6-23v-13H4v13z" fill="#C2266B"/><path d="M-46 6H46" stroke="#C2266B" stroke-width="3"/></g>';
  const fs=sm?13:16;
  s+='<g font-family="Gabarito Variable,sans-serif" font-weight="800" fill="#fff" text-anchor="middle" font-size="'+fs+'"><text x="'+(sm?x0*.5:bL)+'" y="'+(dy+24)+'">Hazırlık</text><text x="'+(sm?x1+(W-x1)*.54:bR)+'" y="'+(dy+24)+'">Bölüm</text></g>';
- if(o.ticks)[[40,0],[30,.25],[20,.5],[10,.75],[0,1]].forEach(a=>{if(a[0]!==20)return;s+='<text x="'+(x0+sp*a[1])+'" y="'+(dy+26)+'" text-anchor="middle" font-family="Figtree Variable,sans-serif" font-weight="800" font-size="13" fill="#0B3A42">'+a[0]+' puan kaldı'+'</text>';});
+ if(o.ticks)[[40,0],[30,.25],[20,.5],[10,.75],[0,1]].forEach(a=>{if(a[0]!==20)return;s+='<text x="'+(x0+sp*a[1])+'" y="'+(dy+26)+'" text-anchor="middle" font-family="Figtree Variable,sans-serif" font-weight="800" font-size="13" fill="var(--s-yazi)">'+a[0]+' puan kaldı'+'</text>';});
  let svg=el.querySelector('svg');if(!svg){el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true"></svg>');svg=el.querySelector('svg');}svg.innerHTML=s;
  /* iğneler: üst üste binenler yukarı kayar */
  const placed=[],shoreX=x1+(W-x1)*(sm?.3:.2);
  (o.pins||[]).map(p=>({p,x:p.v>=(p.g||60)?shoreX:x0+sp*Math.max(0,1-((p.g||60)-p.v)/SPAN)})).forEach(a=>{
   let e=el.querySelector('[data-pin="'+CSS.escape(a.p.id)+'"]');
-  if(!e){e=document.createElement(a.p.act?'button':'div');e.className='pin '+(a.p.c||'');e.dataset.pin=a.p.id;if(a.p.act){e.dataset.act='student';e.dataset.n=a.p.act;}e.style.left=x0+'px';if(a.p.dark)e.style.setProperty('--pc','var(--ink)');e.innerHTML='<b></b><i></i>';el.appendChild(e);void e.offsetWidth;}
+  if(!e){e=document.createElement(a.p.act?'button':'div');e.className='pin '+(a.p.c||'');e.dataset.pin=a.p.id;if(a.p.act){e.dataset.act='student';e.dataset.n=a.p.act;}e.style.left=x0+'px';if(a.p.dark)e.style.setProperty('--pc','var(--on)');e.innerHTML='<b></b><i></i>';el.appendChild(e);void e.offsetWidth;}
   e.firstChild.textContent=a.p.t;const w=e.offsetWidth/2+4,x=Math.max(w,Math.min(W-w,a.x));let lvl=0;
   while(placed.some(q=>q.l===lvl&&Math.abs(q.x-x)<q.w+w))lvl++;placed.push({x,w,l:lvl});
   e.style.left=x+'px';e.style.bottom=(H-dy+3+lvl*38)+'px';});
@@ -100,19 +103,29 @@ const DEMO=[['What do people try to avoid by using nicknames on social media?','
 let dk=0;function demo(k){dk=k;const d=DEMO[k];$('dq').innerHTML=d[0];$('dn').textContent=d[1];$('dp').innerHTML=P(d[2]);$('dnext').textContent=k<2?'Sonraki adım':'Baştan izle';document.querySelectorAll('[data-demo]').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));}
 document.querySelectorAll('[data-demo]').forEach((b,i)=>b.onclick=()=>demo(i));$('dnext').onclick=()=>demo((dk+1)%3);demo(0);
 
+/* ---------- gece modu ---------- */
+const DE=document.documentElement,TK='sezai-hoca-tema',mq=matchMedia('(prefers-color-scheme:dark)');
+const kayit=()=>{try{return localStorage.getItem(TK);}catch(e){return null;}};
+function tema(t){DE.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#12283F':'#CBECE7';document.querySelectorAll('.tema').forEach(temaEt);}
+function temaEt(b){const g=DE.dataset.theme==='dark',y=g?'Gündüz modu':'Gece modu',s=b.querySelector('span');if(s)s.textContent=y;else b.setAttribute('aria-label',y+'na geç');b.title=y;}
+const temaBtn=y=>'<button type="button" class="tema">'+ic('moon').replace('"i"','"i g0"')+ic('sun').replace('"i"','"i g1"')+(y?'<span></span>':'')+'</button>';
+$('temaTop').outerHTML=temaBtn();tema(DE.dataset.theme||'light');
+document.addEventListener('click',e=>{if(!e.target.closest('.tema'))return;const t=DE.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(TK,t);}catch(x){}tema(t);});
+mq.addEventListener('change',e=>{if(!kayit())tema(e.matches?'dark':'light');});
+
 /* ---------- yönlendirme ---------- */
-const LOGO='<svg viewBox="0 0 42 42" aria-hidden="true"><use href="#logo"/></svg>';
+const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>';
 function route(){const h=location.hash,on=h==='#giris'||h==='#panel';$('site').hidden=on;$('app').hidden=!on;
  if(!on){document.title='Sezai Hoca, online BUEPT hazırlık';return;}
  if(!S.user){if(h!=='#giris'){location.replace('#giris');return;}login();}else{if(h==='#giris'){location.replace('#panel');return;}render();}window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);
 let role='ogrenci';
 function login(){document.title='Giriş, Sezai Hoca';const T=role==='hoca';
- $('app').innerHTML='<div class="login"><div class="art"><a class="brand" href="#top">'+LOGO+'Sezai Hoca</a><h2>Karşıya kaç puan kaldı?</h2><div class="scene" id="ls"></div></div><div class="fs"><form id="loginForm" novalidate><div><h1 style="font-size:36px">Panele gir</h1><p class="mut" style="margin-top:6px">Bu bir deneme sürümü, şifre yok. Bilgiler yalnızca bu cihazda saklanır.</p></div>'+
+ $('app').innerHTML='<div class="login"><div class="art"><a class="brand" href="#top">'+LOGO+'Sezai Hoca</a><h2>Karşıya kaç puan kaldı?</h2><div class="scene" id="ls"></div></div><div class="fs">'+temaBtn()+'<form id="loginForm" novalidate><div><h1 style="font-size:36px">Panele gir</h1><p class="mut" style="margin-top:6px">Bu bir deneme sürümü, şifre yok. Bilgiler yalnızca bu cihazda saklanır.</p></div>'+
  '<div class="role" role="group" aria-label="Kim olarak giriyorsun?"><button type="button" class="R" data-role="ogrenci" aria-pressed="'+!T+'"><span class="ic">'+ic('book')+'</span><b>Öğrenciyim</b></button><button type="button" class="W" data-role="hoca" aria-pressed="'+T+'"><span class="ic">'+ic('users')+'</span><b>Hocayım</b></button></div>'+
  '<label class="field">'+(T?'Görünecek adın':'Adın ve soyadının ilk harfi')+'<input id="nm" list="stl" autocomplete="name" maxlength="40" placeholder="Örneğin Elif Y." value="'+(T?'Sezai Hoca':'')+'"><datalist id="stl">'+(T?'':S.students.map(n=>'<option value="'+esc(n)+'">').join(''))+'</datalist></label><p class="err" id="lerr" role="alert"></p>'+
  '<button class="btn" type="submit">Panele gir</button><a class="btn g s" href="#top">Siteye dön</a></form></div></div>';
- scene($('ls'),{pins:[{id:'sen',t:'Sen',v:46,dark:true}]});
+ document.querySelectorAll('#app .tema').forEach(temaEt);scene($('ls'),{pins:[{id:'sen',t:'Sen',v:46,dark:true}]});
  document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role=b.dataset.role;login();document.querySelector('[data-role='+role+']').focus();});
  $('loginForm').onsubmit=e=>{e.preventDefault();const i=$('nm');let n=i.value.trim().replace(/[\s|]+/g,' ');if(T&&!n)n='Sezai Hoca';
   if(!n){i.setAttribute('aria-invalid','true');$('lerr').textContent='Adını yaz, hoca seni böyle görecek.';i.focus();return;}
@@ -131,8 +144,8 @@ const V={};
 function render(){const it=nav();if(!it.some(i=>i[0]===S.view)&&S.view!=='s-task')S.view=it[0][0];const cur=S.view==='s-task'?'s-tasks':S.view;
  const b=(i,c)=>'<button class="'+c+'" data-go="'+i[0]+'"'+(cur===i[0]?' aria-current="page"':'')+'>'+ic(i[2])+'<span>'+i[1]+'</span>'+(i[3]?'<span class="cnt"><span class="sr">bekleyen </span>'+i[3]+'</span>':'')+'</button>';
  live.forEach((o,el)=>{if($('app').contains(el)){sceneRO.unobserve(el);live.delete(el);}});
- $('app').innerHTML='<div class="shell"><aside class="side"><a class="brand" href="#top">'+LOGO+'Sezai Hoca</a><nav aria-label="Panel" style="display:grid;gap:5px">'+it.map(i=>b(i,'navi')).join('')+'</nav><div class="me"><span class="av">'+esc(initials(S.user.name))+'</span><div><b>'+esc(S.user.name)+'</b><span>'+(S.user.role==='hoca'?'Hoca':'Öğrenci')+'</span></div><button data-act="logout" aria-label="Çıkış yap">'+ic('out')+'</button></div></aside><div><header class="mtop"><a class="brand" href="#top">'+LOGO+'Sezai Hoca</a><button data-act="logout">'+ic('out')+'Çıkış</button></header><main class="main" id="main" tabindex="-1"></main></div><nav class="mbar" aria-label="Panel">'+it.map(i=>b(i,'')).join('')+'</nav></div>';
- document.title=(it.find(i=>i[0]===cur)||it[0])[1]+', Sezai Hoca paneli';V[S.view]($('main'));}
+ $('app').innerHTML='<div class="shell"><aside class="side"><a class="brand" href="#top">'+LOGO+'Sezai Hoca</a><nav aria-label="Panel" style="display:grid;gap:5px">'+it.map(i=>b(i,'navi')).join('')+'</nav>'+temaBtn(1)+'<div class="me"><span class="av">'+esc(initials(S.user.name))+'</span><div><b>'+esc(S.user.name)+'</b><span>'+(S.user.role==='hoca'?'Hoca':'Öğrenci')+'</span></div><button data-act="logout" aria-label="Çıkış yap">'+ic('out')+'</button></div></aside><div><header class="mtop"><a class="brand" href="#top">'+LOGO+'Sezai Hoca</a>'+temaBtn()+'<button data-act="logout">'+ic('out')+'Çıkış</button></header><main class="main" id="main" tabindex="-1"></main></div><nav class="mbar" aria-label="Panel">'+it.map(i=>b(i,'')).join('')+'</nav></div>';
+ document.title=(it.find(i=>i[0]===cur)||it[0])[1]+', Sezai Hoca paneli';document.querySelectorAll('#app .tema').forEach(temaEt);V[S.view]($('main'));}
 function go(v,x){S.view=v;Object.assign(S,x||{});save();render();window.scrollTo(0,0);const m=$('main');if(m)m.focus({preventScroll:true});}
 const redo=()=>{save();if(S.user)render();};
 $('app').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,g.dataset.task?{task:+g.dataset.task}:null);return;}
@@ -148,15 +161,15 @@ $('app').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 
 /* ---------- grafik ---------- */
 function chart(fig,rows){const f=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;const sm=W<520,L=36,R=sm?52:92,T=12,B=30,n=rows.length,x=i=>L+(n<2?(W-L-R)/2:i*(W-L-R)/(n-1)),y=v=>T+(H-T-B)*(1-v/100);
- let s='<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(y(60)-T)+'" fill="#FFF0C7"/>';
- [0,20,40,60,80,100].forEach(v=>{s+='<path d="M'+L+' '+y(v)+'H'+(W-R)+'" stroke="'+(v===60?'#D29500':'#D5E4E2')+'" stroke-width="'+(v===60?3:1.5)+'"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="13" font-weight="'+(v===60?800:500)+'" fill="#48636A">'+v+'</text>';});
- const se=[['l','#0B7D84','Listening'],['r','#C2266B','Reading'],['w','#3F55D9','Writing']].map(c=>({k:c[0],c:c[1],t:c[2],p:rows.map((r,i)=>[i,r[c[0]],r.d]).filter(a=>a[1]!=null)})).filter(a=>a.p.length);
- if(se.some(a=>a.k==='w'))s+='<path d="M'+L+' '+y(56)+'H'+(W-R)+'" stroke="#3F55D9" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>';
+ let s='<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(y(60)-T)+'" fill="var(--serit)"/>';
+ [0,20,40,60,80,100].forEach(v=>{s+='<path d="M'+L+' '+y(v)+'H'+(W-R)+'" stroke="'+(v===60?'var(--gund)':'var(--line)')+'" stroke-width="'+(v===60?3:1.5)+'"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="13" font-weight="'+(v===60?800:500)+'" fill="var(--mut)">'+v+'</text>';});
+ const se=[['l','var(--Lt)','Listening'],['r','var(--Rt)','Reading'],['w','var(--Wt)','Writing']].map(c=>({k:c[0],c:c[1],t:c[2],p:rows.map((r,i)=>[i,r[c[0]],r.d]).filter(a=>a[1]!=null)})).filter(a=>a.p.length);
+ if(se.some(a=>a.k==='w'))s+='<path d="M'+L+' '+y(56)+'H'+(W-R)+'" stroke="var(--Wt)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>';
  const lab=se.map(a=>({a,y:y(a.p[a.p.length-1][1])})).sort((p,q)=>p.y-q.y);for(let i=1;i<lab.length;i++)if(lab[i].y-lab[i-1].y<17)lab[i].y=lab[i-1].y+17;
  lab.forEach(({a,y:ly})=>{const e=a.p[a.p.length-1];if(a.p.length>1)s+='<path d="'+a.p.map((q,i)=>(i?'L':'M')+x(q[0])+' '+y(q[1])).join('')+'" fill="none" stroke="'+a.c+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
-  a.p.forEach(q=>{s+='<circle cx="'+x(q[0])+'" cy="'+y(q[1])+'" r="6.5" fill="'+a.c+'" stroke="#fff" stroke-width="3"><title>'+a.t+' '+q[1]+', '+fmt(q[2])+'</title></circle>';});
+  a.p.forEach(q=>{s+='<circle cx="'+x(q[0])+'" cy="'+y(q[1])+'" r="6.5" fill="'+a.c+'" stroke="var(--card)" stroke-width="3"><title>'+a.t+' '+q[1]+', '+fmt(q[2])+'</title></circle>';});
   s+='<text x="'+(x(e[0])+13)+'" y="'+(ly+5)+'" font-size="14" font-weight="800" fill="'+a.c+'">'+(sm?e[1]:a.t)+'</text>';});
- const ev=Math.max(1,Math.ceil(n/(sm?3:7)));rows.forEach((r,i)=>{if((n-1-i)%ev===0)s+='<text x="'+x(i)+'" y="'+(H-7)+'" text-anchor="middle" font-size="13" fill="#48636A">'+fmt(r.d).replace(/ (...).*/,' $1')+'</text>';});
+ const ev=Math.max(1,Math.ceil(n/(sm?3:7)));rows.forEach((r,i)=>{if((n-1-i)%ev===0)s+='<text x="'+x(i)+'" y="'+(H-7)+'" text-anchor="middle" font-size="13" fill="var(--mut)">'+fmt(r.d).replace(/ (...).*/,' $1')+'</text>';});
  fig.innerHTML='<svg aria-hidden="true">'+s+'</svg>';};const ro=new ResizeObserver(f);ro.observe(fig);}
 const pc=(k,v)=>v==null?'–':(k==='w'?'':'%')+v;
 const chartBox=rows=>rows.length?'<div class="leg" style="margin-bottom:8px"><span class="R"><i></i>Reading</span><span class="L"><i></i>Listening</span><span class="W"><i></i>Writing</span></div><div class="fig" role="img" aria-label="'+esc(rows.map(r=>fmt(r.d)+': Reading '+pc('r',r.r)+', Listening '+pc('l',r.l)+', Writing '+pc('w',r.w)).join('; '))+'"></div><p class="sm mut" style="margin-top:8px">Sarı alan Reading ve Listening için %60 sınırı, noktalı mavi çizgi Writing için 56 sınırı.</p>':'<div class="empty"><b>Henüz deneme yok</b>İlk sonuç girilince grafik burada oluşur.</div>';
