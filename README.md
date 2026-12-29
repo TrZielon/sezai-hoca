@@ -1,2 +1,5 @@
-# sezai-hoca
-Sezai Hoca - BUEPT hazırlık sitesi ve öğrenci paneli (prototip)
+# Sezai Hoca
+
+Sezai Bezirci ile BUEPT ve remedial hazırlık sitesi + öğrenci paneli (deneme sürümü, veriler tarayıcıda saklanır).
+
+Tek dosya: `index.html`. Vercel statik site olarak yayınlar, ayar gerekmez.
